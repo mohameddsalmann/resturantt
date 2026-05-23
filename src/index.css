@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KOKIO Korean Street-Food Design System.
+   All colors HSL. Neon green, electric yellow, deep black. */
+
+@layer base {
+  :root {
+    /* Base — deep black canvas with neon accents */
+    --background: 150 15% 6%;
+    --foreground: 60 20% 96%;
+
+    --card: 150 18% 9%;
+    --card-foreground: 60 20% 96%;
+
+    --popover: 150 18% 9%;
+    --popover-foreground: 60 20% 96%;
+
+    /* Neon green (signage glow) */
+    --primary: 142 90% 50%;
+    --primary-foreground: 150 20% 6%;
+    --primary-glow: 142 100% 65%;
+
+    /* Electric yellow (awning frame) */
+    --secondary: 50 100% 55%;
+    --secondary-foreground: 150 20% 6%;
+
+    --muted: 150 12% 14%;
+    --muted-foreground: 60 8% 65%;
+
+    /* Hot pink (the little crowns) */
+    --accent: 340 95% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 90% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 12% 16%;
+    --input: 150 12% 14%;
+    --ring: 142 90% 50%;
+
+    --radius: 1.25rem;
+
+    /* Brand surfaces */
+    --tile-green: 165 45% 32%;
+    --tile-green-light: 165 50% 40%;
+
+    /* Gradients */
+    --gradient-neon: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
+    --gradient-sun: linear-gradient(135deg, hsl(50 100% 55%) 0%, hsl(35 100% 55%) 100%);
+    --gradient-storefront: linear-gradient(180deg, hsl(var(--tile-green)) 0%, hsl(var(--tile-green) / 0.6) 100%);
+    --gradient-hero: radial-gradient(ellipse at top, hsl(142 60% 18% / 0.6), transparent 60%), linear-gradient(180deg, hsl(150 20% 4%), hsl(150 18% 8%));
+
+    /* Glows & shadows */
+    --glow-neon: 0 0 20px hsl(var(--primary) / 0.6), 0 0 40px hsl(var(--primary) / 0.3);
+    --glow-yellow: 0 0 20px hsl(var(--secondary) / 0.5), 0 0 50px hsl(var(--secondary) / 0.25);
+    --glow-pink: 0 0 18px hsl(var(--accent) / 0.6);
+    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.6), 0 0 0 1px hsl(var(--border));
+    --shadow-lift: 0 25px 50px -15px hsl(0 0% 0% / 0.8), 0 0 0 1px hsl(var(--primary) / 0.3);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 150 20% 5%;
+    --sidebar-foreground: 60 15% 85%;
+    --sidebar-primary: 142 90% 50%;
+    --sidebar-primary-foreground: 150 20% 6%;
+    --sidebar-accent: 150 18% 11%;
+    --sidebar-accent-foreground: 60 20% 96%;
+    --sidebar-border: 150 12% 14%;
+    --sidebar-ring: 142 90% 50%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    background-image:
+      radial-gradient(circle at 15% 0%, hsl(142 80% 25% / 0.18), transparent 45%),
+      radial-gradient(circle at 85% 100%, hsl(50 100% 50% / 0.08), transparent 50%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Bagel Fat One', 'Space Grotesk', sans-serif;
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer utilities {
+  .text-neon {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 12px hsl(var(--primary) / 0.7), 0 0 24px hsl(var(--primary) / 0.35);
+  }
+  .text-pink-glow {
+    color: hsl(var(--accent));
+    text-shadow: 0 0 10px hsl(var(--accent) / 0.7);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--tile-green) / 0.18) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--tile-green) / 0.18) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .glow-neon { box-shadow: var(--glow-neon); }
+  .glow-yellow { box-shadow: var(--glow-yellow); }
+  .gradient-neon { background: var(--gradient-neon); }
+  .gradient-sun { background: var(--gradient-sun); }
+
+  /* Scalloped awning border (echoes the storefront awning) */
+  .scallop-bottom {
+    -webkit-mask-image: radial-gradient(circle 14px at 14px 100%, transparent 99%, #000 100%);
+    mask-image: radial-gradient(circle 14px at 14px 100%, transparent 99%, #000 100%);
+    -webkit-mask-size: 28px 28px;
+    mask-size: 28px 28px;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-position: bottom;
+    mask-position: bottom;
+  }
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; filter: drop-shadow(0 0 14px hsl(var(--primary) / 0.8)); }
+  20%, 24%, 55% { opacity: 0.7; filter: drop-shadow(0 0 4px hsl(var(--primary) / 0.4)); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.5); }
+  50% { box-shadow: 0 0 30px 10px hsl(var(--primary) / 0); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
